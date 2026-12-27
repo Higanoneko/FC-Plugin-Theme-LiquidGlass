@@ -11,6 +11,8 @@ body {
   overflow-wrap:anywhere; color:var(--text); font-variant-numeric:tabular-nums
 }
 h1,h2,p { margin:0 }
+h1,h2,.section-eyebrow,.event-number,.page-number strong { font-weight:var(--fec-emphasis,700) }
+.field strong,.source-panel strong,.tag,.abbreviation,.total { font-weight:var(--fec-regular,700) }
 h1 { font-size:48px; line-height:1.45 }
 h1,h2 { text-wrap:pretty }
 .query-info,.headline,.meta,.organizer,.introduction-label,.page-number {
@@ -20,7 +22,7 @@ h1,h2 { text-wrap:pretty }
 .query-info>div,.organizer>*,.meta>*,h2>* { min-width:0 }
 .headline,.meta { flex-wrap:wrap }
 .mark { flex:none; width:46px; height:46px; color:var(--accent); transform:rotate(-12deg) }
-.total { color:var(--accent); font-weight:700; padding-top:8px }
+.total { color:var(--accent) }
 .query-range { margin-top:10px; font-size:24px; color:var(--subtle) }
 .page-number { flex:none; gap:9px; font-size:24px; padding:12px 20px; border-radius:20px; color:var(--subtle) }
 .page-number strong { margin-left:4px; font-size:37px; line-height:1.2; color:var(--text) }
@@ -37,29 +39,30 @@ h1,h2 { text-wrap:pretty }
   min-height:298px; --poster-quiet:53%; --poster-mid:64%; --poster-clear:82%
 }
 .card-info,.summary-copy { position:relative; z-index:3; min-width:0; width:57% }
-.event-number,.tag { font-weight:700; max-width:100%; line-height:1.35 }
-.event-number { font-size:28px; padding:2px 16px 5px }
+.event-number,.tag {
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  max-width:100%; line-height:1.35; min-height:48px
+}
+.event-number { font-size:28px; padding:4px 16px }
 .tag { font-size:21px; padding:5px 14px; color:var(--tag-text) }
 .status-postponed,.note { color:var(--note) }
 .status-cancelled { color:var(--text) }
 h2 {
-  display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:2px 16px;
   font-size:37px; line-height:1.44; margin:7px 0 13px
 }
-.abbreviation { font-size:24px; font-weight:700; color:var(--accent); letter-spacing:.5px }
+.abbreviation { display:flex; font-size:24px; color:var(--accent); letter-spacing:.5px }
 .event-fields { display:grid; gap:8px }
 .field,.hints { display:grid; grid-template-columns:27px minmax(0,1fr); gap:12px }
-.field svg,.hints svg { margin-top:5px }
-.date-label { display:inline-block; max-width:100%; vertical-align:top }
+.dates { display:flex; align-items:center; flex-wrap:wrap; column-gap:.36em }
+.date-label { max-width:100% }
 .separator { color:var(--subtle); font-size:.9em }
 .venue,.organizer { color:var(--subtle); font-size:22px }
 .venue { display:block; margin-top:3px }
 .layout-compact .venue { display:inline; margin-left:12px }
 .organizer { gap:10px; margin-top:14px }
-.brand-mark {
-  width:1em; height:1em; margin-right:.3em; vertical-align:-.12em;
-  object-fit:contain; border-radius:.24em; background:color-mix(in srgb,var(--surface) 90%,transparent)
-}
+.event-title,.page-heading h1 { word-break:keep-all }
+.brand-mark { border-radius:.24em; background:color-mix(in srgb,var(--surface) 90%,transparent) }
 .organizer img { flex:none; object-fit:contain; border-radius:7px; background:color-mix(in srgb,var(--surface) 90%,transparent) }
 
 /* Clip the original and its blurred twin together. Both scale only with card height. */
@@ -107,8 +110,8 @@ h2 {
 .layout-grid .poster-placeholder svg { width:32px; height:32px }
 
 footer { margin-top:22px }
-.hints { padding:22px 28px; border-radius:var(--radius); line-height:1.55; grid-template-columns:36px minmax(0,1fr); column-gap:16px }
+.hints { padding:22px 28px; border-radius:var(--radius); line-height:1.55; grid-template-columns:36px minmax(0,1fr); align-items:center; column-gap:16px }
 .hints p { white-space:pre-wrap }
-.hints p:first-child { font-weight:700; color:var(--accent) }
+.hints p:first-child { font-weight:var(--fec-regular,700); color:var(--accent) }
 .hints p+p { margin-top:6px }
 .source-note { text-align:center; font-size:20px; margin-top:20px; color:var(--subtle) }

@@ -32,10 +32,10 @@ html[data-mode=dark] .atmosphere-flow { opacity:.52 }
 .page-heading .tag { margin-left:auto }
 .page-heading .meta { margin-top:10px; column-gap:20px }
 .page-heading h1 { font-size:53px; text-wrap:balance }
-.section-eyebrow { color:var(--accent); font-size:28px; font-weight:700 }
+.section-eyebrow { color:var(--accent); font-size:28px }
 .summary-copy { font-size:26px; display:grid; gap:25px }
 .summary-copy .field { grid-template-columns:32px minmax(0,1fr); gap:14px }
-.summary-copy .field svg { margin-top:0 }
+.summary-copy .field svg { align-self:start }
 .field-label { font-size:21px; color:var(--subtle); margin-bottom:6px }
 .summary-copy .venue { font-size:24px; color:var(--text) }
 .detail-organizer {

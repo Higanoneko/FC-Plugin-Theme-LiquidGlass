@@ -10,6 +10,8 @@
 .event-number { color:var(--accent) }
 .tag { border-bottom-color:color-mix(in srgb,var(--tag) 55%,currentColor) }
 .tag::before,.event-number::before { display:none }
+.tag[data-phase="ongoing"] { color:var(--accent) }
+.tag[data-phase="ended"] { color:var(--subtle) }
 .tag.status-cancelled { border:1px dashed currentColor }
 .tag:not(.status-scheduled):not(.status-postponed):not(.status-cancelled):not(.status-rescheduled):not(.status-movedOnline) { color:var(--subtle) }
 .page-heading :is(.tag,.event-number) { backdrop-filter:url('#fc-capsule-refraction') blur(2px) saturate(125%) }

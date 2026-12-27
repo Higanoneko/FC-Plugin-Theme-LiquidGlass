@@ -2,10 +2,10 @@
   "format_version": 2,
   "id": "liquidglass",
   "name": "Apple Liquid Glass",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "author": "higan",
   "compatibility": {
-    "plugin_min": "0.7.0",
+    "plugin_min": "0.10.1",
     "plugin_max_exclusive": "1.0.0"
   },
   "colors": {
@@ -61,8 +61,7 @@
   },
   "layouts": [
     "compact",
-    "poster",
-    "grid"
+    "poster"
   ],
   "styles": [
     "layout.css",

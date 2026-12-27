@@ -1,0 +1,52 @@
+/* The optical displacement is confined to the page behind the panels. */
+.detail-page.has-poster-atmosphere { position:relative; isolation:isolate; background-image:none }
+.detail-atmosphere { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:var(--background) }
+.atmosphere-base,.atmosphere-refraction>img {
+  position:absolute; inset:-110px; width:calc(100% + 220px); height:calc(100% + 220px); object-fit:fill
+}
+.atmosphere-base { filter:blur(98px) saturate(175%); opacity:.84 }
+.atmosphere-refraction {
+  position:absolute; inset:0; opacity:.55;
+  mask-image:radial-gradient(ellipse at 86% 39%,transparent 20%,#000 39%,transparent 72%)
+}
+.atmosphere-refraction>img { filter:blur(60px) saturate(165%); transform:translate(54px,-44px) scale(1.14) }
+.atmosphere-flow {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 84% 0%,transparent 35%,#ffffff28 47%,#ffffff48 48%,transparent 51%),
+    linear-gradient(119deg,transparent 20%,#ffffff26 40%,transparent 62%)
+}
+.detail-atmosphere::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,var(--background),transparent 330px,transparent calc(100% - 210px),var(--background))
+}
+html[data-mode=dark] .atmosphere-base { opacity:.7 }
+html[data-mode=dark] .atmosphere-flow { opacity:.52 }
+/* Protect the title even when it wraps well beyond the top fade. */
+.page-heading { padding:7px 10px 22px; position:relative }
+.has-poster-atmosphere .page-heading::before {
+  content:""; position:absolute; inset:-32px -32px -115px; z-index:-1;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--background) 75%,transparent) calc(100% - 155px),transparent)
+}
+.page-heading .mark { width:36px; height:36px }
+.page-heading .tag { margin-left:auto }
+.page-heading .meta { margin-top:10px; column-gap:20px }
+.page-heading h1 { font-size:53px; text-wrap:balance }
+.section-eyebrow { color:var(--accent); font-size:28px; font-weight:700 }
+.summary-copy { font-size:26px; display:grid; gap:25px }
+.summary-copy .field { grid-template-columns:32px minmax(0,1fr); gap:14px }
+.summary-copy .field svg { margin-top:0 }
+.field-label { font-size:21px; color:var(--subtle); margin-bottom:6px }
+.summary-copy .venue { font-size:24px; color:var(--text) }
+.detail-organizer {
+  margin-top:0; padding-top:21px; border-top:1px solid var(--rule);
+  color:var(--text); font-size:25px; gap:16px
+}
+.introduction-panel,.source-panel { margin-top:24px; padding:28px 34px; border-radius:var(--radius) }
+.introduction-label { font-size:22px; color:var(--subtle); margin-bottom:17px }
+.introduction-label svg { width:32px; flex:none }
+.introduction-label span:last-child { margin-left:auto }
+.intro { white-space:pre-wrap; text-wrap:pretty; font-size:27px; line-height:1.65 }
+.source-panel { display:flex; align-items:baseline; gap:18px; padding-block:19px; font-size:22px; color:var(--subtle) }
+.source-panel strong { color:var(--accent) }
+.source-panel span { margin-left:auto }

@@ -1,0 +1,60 @@
+/* Broad, overlapping arcs keep the light behind the content. Use fixed radii
+   at both ends so the refractions do not stretch with the number of events. */
+body {
+  --edge:color-mix(in srgb,var(--outline) 63%,transparent);
+  --shine:color-mix(in srgb,var(--outline) 95%,white);
+  --shadow:color-mix(in srgb,var(--text) 10%,transparent);
+  --haze:color-mix(in srgb,var(--glow) 60%,transparent);
+  --tint:color-mix(in srgb,var(--primary) 35%,transparent);
+  --reflection:#ffffff91;
+  --glint:#ffffff66;
+  background-color:var(--background);
+  background-image:
+    radial-gradient(ellipse 700px 640px at 104% -390px,transparent 83%,var(--glint) 99.4%,var(--reflection) 99.7%,transparent 100%),
+    radial-gradient(ellipse 690px 760px at 109% -365px,var(--tint) 48%,var(--haze) 87%,var(--glint) 99%,transparent 100%),
+    radial-gradient(ellipse 820px 600px at -18% calc(100% + 210px),transparent 65%,var(--glint) 99%,var(--reflection) 99.5%,transparent 100%),
+    radial-gradient(ellipse 770px 650px at 4% 100%,var(--tint),transparent 94%),
+    radial-gradient(ellipse at 95% 5%,var(--haze),transparent 56%),
+    radial-gradient(ellipse at 0% 46%,var(--tint),transparent 60%),
+    radial-gradient(ellipse at 85% 92%,var(--haze),transparent 58%);
+  background-repeat:no-repeat
+}
+html[data-mode=dark] body {
+  --shine:color-mix(in srgb,var(--outline) 75%,white);
+  --shadow:#0003;
+  --reflection:#ffffff6b;
+  --glint:#ffffff26
+}
+
+/* One hairline around each sheet, with directional edge reflections.
+   No projection or deformation of the poster or foreground text. */
+.event-card,.info-panel,.source-panel,.hints,.page-number {
+  position:relative; isolation:isolate;
+  border:1px solid var(--edge);
+  border-top-color:var(--shine);
+  border-right-color:color-mix(in srgb,var(--outline) 42%,transparent);
+  box-shadow:0 9px 26px -5px var(--shadow),0 2px 5px -2px var(--shadow);
+  background:linear-gradient(114deg,color-mix(in srgb,var(--surface) 80%,transparent),color-mix(in srgb,var(--surface) 50%,transparent));
+}
+.event-card::before,.event-summary::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  backdrop-filter:blur(18px) saturate(140%);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--outline) 18%,transparent),transparent 38%,color-mix(in srgb,var(--primary) 5%,transparent))
+}
+.ambient-wash { position:absolute; inset:0; overflow:hidden; z-index:0; opacity:.055 }
+.ambient-wash img { width:100%; height:100%; object-fit:cover; filter:blur(46px) saturate(1.4); transform:scale(1.15) }
+html[data-mode=dark] .ambient-wash { opacity:.075 }
+
+.introduction-panel,.source-panel {
+  backdrop-filter:blur(24px) saturate(132%);
+  background:linear-gradient(132deg,color-mix(in srgb,var(--surface) 84%,transparent),color-mix(in srgb,var(--surface) 64%,transparent))
+}
+.hints,.page-number {
+  background:linear-gradient(120deg,color-mix(in srgb,var(--surface) 70%,transparent),color-mix(in srgb,var(--surface) 34%,transparent) 64%,color-mix(in srgb,var(--surface) 55%,transparent));
+  box-shadow:inset 1px 1px 3px var(--reflection),inset -1px -1px 3px var(--glint),0 8px 22px -3px var(--shadow);
+  backdrop-filter:url('#fc-capsule-refraction') blur(12px) saturate(150%)
+}
+
+/* Chromium may drop text below the texture limit on tall screenshots. */
+html.long-image :is(.event-card,.event-summary)::before,
+html.long-image :is(.introduction-panel,.source-panel,.hints,.page-number) { backdrop-filter:none }

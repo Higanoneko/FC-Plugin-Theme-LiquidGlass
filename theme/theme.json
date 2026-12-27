@@ -1,17 +1,12 @@
 {
-  "format_version": 1,
-  "data_version": 2,
+  "format_version": 2,
   "id": "liquidglass",
   "name": "Apple Liquid Glass",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "author": "higan",
   "compatibility": {
-    "plugin_min": "0.4.0",
+    "plugin_min": "0.7.0",
     "plugin_max_exclusive": "1.0.0"
-  },
-  "templates": {
-    "list": "list.html",
-    "detail": "detail.html"
   },
   "colors": {
     "primary": "#3668c6",
@@ -68,5 +63,17 @@
     "compact",
     "poster",
     "grid"
-  ]
+  ],
+  "styles": [
+    "layout.css",
+    "glass.css",
+    "capsules.css",
+    "detail.css"
+  ],
+  "appearance": {
+    "icons": "line",
+    "backdrop": "poster",
+    "tones": "direct",
+    "heading": "inline"
+  }
 }

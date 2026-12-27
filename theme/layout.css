@@ -1,4 +1,3 @@
-@font-face { font-family:FurryCons; src:url('https://furrycons.invalid/font.otf') }
 * { box-sizing:border-box }
 :root {
   --accent:color-mix(in srgb,var(--primary) 66%,var(--text));

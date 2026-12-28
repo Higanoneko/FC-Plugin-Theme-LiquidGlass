@@ -1,6 +1,8 @@
 # Apple Liquid Glass
 
-[下载主题 v2.1.1](https://github.com/Higanoneko/FEC-Plugin-Theme-LiquidGlass/releases/download/v2.1.1/furrycons-theme-liquidglass-v2.1.1.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [设计指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/docs/authoring.md) · [FurryCons 插件](https://github.com/Higanoneko/astrbot_plugin_furrycons)
+作者 **Higanoneko**
+
+[下载主题 v2.1.2](https://github.com/Higanoneko/FEC-Plugin-Theme-LiquidGlass/releases/download/v2.1.2/furrycons-theme-liquidglass-v2.1.2.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [设计指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/docs/authoring.md) · [FurryCons 插件](https://github.com/Higanoneko/astrbot_plugin_furrycons)
 
 列表海报等比贴右，编号与缩写并排放在连续的半透明胶囊里。详情页展示完整海报，从底边柔和过渡到日程、地点、预估规模与联系方式。
 
@@ -24,8 +26,8 @@
 
 [theme/](theme/) 内只有作品声明和 CSS。展会名称、日期、地点、缺图提示、页码、按钮说明和数据来源由插件统一生成。程序补齐缺少主办方的标题，已包含主办方时保留原标题。
 
-先看 [layout.css](theme/layout.css) 的排版、[glass.css](theme/glass.css) 的玻璃材质，再看 [capsules.css](theme/capsules.css) 的标签和 [detail.css](theme/detail.css) 的详情。用[离线设计器](https://github.com/Higanoneko/FEC-Plugin-Theme/releases/tag/v1.0.0)选择「Apple Liquid Glass」即可开始修改。发布衍生作品时使用自己的标识和署名。
+先看 [layout.css](theme/layout.css) 的排版、[glass.css](theme/glass.css) 的玻璃材质，再看 [capsules.css](theme/capsules.css) 的标签和 [detail.css](theme/detail.css) 的详情。用[离线设计器](https://github.com/Higanoneko/FEC-Plugin-Theme/releases/tag/v1.0.1)选择「Apple Liquid Glass」即可开始修改。发布衍生作品时使用自己的标识和署名。
 
 | 主题 ID | 作品版本 | 主题包格式 | 兼容的插件 |
 | --- | --- | --- | --- |
-| `liquidglass` | 2.1.1 | 2 | `>=0.11.0,<2.0.0` |
+| `liquidglass` | 2.1.2 | 2 | `>=0.11.0,<2.0.0` |

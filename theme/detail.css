@@ -32,16 +32,20 @@ html[data-mode=dark] .atmosphere-flow { opacity:.52 }
 .page-heading .tag { margin-left:auto }
 .page-heading .meta { margin-top:10px; column-gap:20px }
 .page-heading h1 { font-size:53px; text-wrap:balance }
-.section-eyebrow { color:var(--accent); font-size:28px }
-.summary-copy { font-size:26px; display:grid; gap:25px }
-.summary-copy .field { grid-template-columns:32px minmax(0,1fr); gap:14px }
-.summary-copy .field svg { align-self:start }
-.field-label { font-size:21px; color:var(--subtle); margin-bottom:6px }
-.summary-copy .venue { font-size:24px; color:var(--text) }
-.detail-organizer {
-  margin-top:0; padding-top:21px; border-top:1px solid var(--rule);
-  color:var(--text); font-size:25px; gap:16px
+.event-identifiers { display:flex; max-width:100%; position:relative; isolation:isolate }
+.event-identifiers::before { content:""; position:absolute; inset:0; z-index:-1 }
+.event-identifiers :is(.event-number,.abbreviation) { min-height:53px; padding:4px 21px }
+.event-identifiers .event-number { flex:none }
+.event-identifiers .abbreviation { position:relative; min-width:0 }
+.event-identifiers .event-number + .abbreviation::before {
+  content:""; position:absolute; left:0; height:1.05em; width:1px; border-radius:1px;
+  background:color-mix(in srgb,currentColor 32%,transparent); box-shadow:1px 0 0 var(--glint)
 }
+.section-eyebrow { color:var(--accent); font-size:28px }
+.event-summary { border-radius:var(--radius); --detail-icon:32px }
+.field-label,.time-zone,.poster-placeholder { color:var(--subtle) }
+.summary-copy .venue { font-size:25px; color:var(--text) }
+.detail-organizer { color:var(--text) }
 .introduction-panel,.source-panel { margin-top:24px; padding:28px 34px; border-radius:var(--radius) }
 .introduction-label { font-size:22px; color:var(--subtle); margin-bottom:17px }
 .introduction-label svg { width:32px; flex:none }

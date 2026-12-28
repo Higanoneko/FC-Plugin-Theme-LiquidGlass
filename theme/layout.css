@@ -33,12 +33,12 @@ h1,h2 { text-wrap:pretty }
 .page-number svg { width:32px; stroke-width:2.2 }
 
 .event-list { display:grid; gap:20px }
-.event-card,.event-summary {
+.event-card {
   position:relative; isolation:isolate; overflow:hidden; min-width:0;
   display:flex; align-items:center; padding:24px 30px; border-radius:var(--radius);
   min-height:298px; --poster-quiet:53%; --poster-mid:64%; --poster-clear:82%
 }
-.card-info,.summary-copy { position:relative; z-index:3; min-width:0; width:57% }
+.card-info { position:relative; z-index:3; min-width:0; width:57% }
 .event-number,.tag {
   display:flex; align-items:center; justify-content:center; text-align:center;
   max-width:100%; line-height:1.35; min-height:48px
@@ -66,27 +66,27 @@ h2 {
 .organizer img { flex:none; object-fit:contain; border-radius:7px; background:color-mix(in srgb,var(--surface) 90%,transparent) }
 
 /* Clip the original and its blurred twin together. Both scale only with card height. */
-.poster-frame {
+:where(.event-card) .poster-frame {
   position:absolute; inset:0; z-index:2; container-type:size; overflow:hidden; isolation:isolate; pointer-events:none;
   background:linear-gradient(180deg,var(--poster-edge-top,var(--surface)),var(--poster-edge-middle,var(--surface)) 50%,var(--poster-edge-bottom,var(--surface)));
   mask-image:linear-gradient(90deg,#0000001a 0%,#0000001a var(--poster-quiet),#00000059 var(--poster-mid),#000 var(--poster-clear),#000 100%)
 }
-.poster-image,.poster-blur { display:block; position:absolute; inset:0 0 0 auto; width:auto; height:100%; max-width:none; object-fit:contain }
-.poster-soft-layer {
+:where(.event-card) .poster-image,:where(.event-card) .poster-blur { display:block; position:absolute; inset:0 0 0 auto; width:auto; height:100%; max-width:none; object-fit:contain }
+:where(.event-card) .poster-soft-layer {
   position:absolute; inset:0; --poster-image-width:calc(100cqh * var(--poster-ratio,1));
   background:inherit; filter:blur(18px);
   mask-image:linear-gradient(90deg,#000 max(calc(var(--poster-quiet) - 6%),calc(100% - var(--poster-image-width))),#0000 max(calc(var(--poster-clear) - 5%),calc(100% - var(--poster-image-width) * .35)))
 }
-.poster-frame.no-poster { left:auto; width:31%; background:transparent; mask-image:none }
-.poster-placeholder {
+:where(.event-card) .poster-frame.no-poster { left:auto; width:31%; background:transparent; mask-image:none }
+:where(.event-card) .poster-placeholder {
   height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:10px; font-size:21px; color:var(--subtle)
 }
-.poster-placeholder svg { color:var(--accent) }
-.event-card:has(.no-poster) .card-info,.event-summary:has(.no-poster) .summary-copy { width:70% }
+:where(.event-card) .poster-placeholder svg { color:var(--accent) }
+.event-card:has(.no-poster) .card-info { width:70% }
 
-.layout-poster .event-card,.event-summary { min-height:440px; padding:34px; --poster-quiet:49%; --poster-mid:59%; --poster-clear:76% }
-.layout-poster .card-info,.summary-copy { width:52% }
+.layout-poster .event-card { min-height:440px; padding:34px; --poster-quiet:49%; --poster-mid:59%; --poster-clear:76% }
+.layout-poster .card-info { width:52% }
 .layout-poster h2 { font-size:43px; margin:16px 0 23px }
 .layout-poster .event-fields { gap:15px }
 .layout-poster .organizer { margin-top:21px; padding-top:16px; border-top:1px solid var(--rule) }
